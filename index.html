@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>VTN HELLO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.box {
+  background: white;
+  width: 100%;
+  max-width: 360px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+h2 {
+  text-align: center;
+}
+
+/* ===== INPUT & BUTTON ===== */
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 16px;
+  border-radius: 6px;
+}
+
+input {
+  border: 1px solid #ccc;
+}
+
+button {
+  border: none;
+  background: #667eea;
+  color: white;
+}
+
+.btn-secondary {
+  background: #718096;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ===== HIỆU ỨNG RUNG ===== */
+.shake {
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(-5px); }
+  50%  { transform: translateX(5px); }
+  75%  { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="mainBox">
+
+  <!-- ĐĂNG KÝ -->
+  <div id="registerBox">
+    <h2>Đăng ký</h2>
+    <input id="regUser" placeholder="Tên đăng nhập">
+    <input id="regPass" type="password" placeholder="Mật khẩu">
+    <button onclick="register()">Đăng ký</button>
+    <button class="btn-secondary" onclick="showLogin()">Đăng nhập</button>
+  </div>
+
+  <!-- ĐĂNG NHẬP -->
+  <div id="loginBox" class="hidden">
+    <h2>Đăng nhập</h2>
+    <input id="loginUser" placeholder="Tên đăng nhập">
+    <input id="loginPass" type="password" placeholder="Mật khẩu">
+    <button onclick="login()">Đăng nhập</button>
+    <button class="btn-secondary" onclick="showRegister()">Quay lại đăng ký</button>
+  </div>
+
+  <!-- NHẬP MÃ -->
+  <div id="codeBox" class="hidden">
+    <h2>Nhập mã 6 số</h2>
+    <input id="codeInput" placeholder="Nhập mã của bạn">
+    <button onclick="checkCode()">Xác nhận</button>
+  </div>
+
+</div>
+
+<script>
+const SECRET_CODE = "040704";
+const REDIRECT_URL = "https://nghiavi348-dot.github.io/nh-n-l--x--n-/";
+
+window.onload = function () {
+  showRegister();
+};
+
+function showRegister() {
+  registerBox.classList.remove("hidden");
+  loginBox.classList.add("hidden");
+  codeBox.classList.add("hidden");
+}
+
+function showLogin() {
+  registerBox.classList.add("hidden");
+  loginBox.classList.remove("hidden");
+  codeBox.classList.add("hidden");
+}
+
+function showCode() {
+  registerBox.classList.add("hidden");
+  loginBox.classList.add("hidden");
+  codeBox.classList.remove("hidden");
+}
+
+/* ===== HIỆU ỨNG RUNG ===== */
+function shakeBox() {
+  mainBox.classList.add("shake");
+  setTimeout(() => {
+    mainBox.classList.remove("shake");
+  }, 300);
+}
+
+/* ===== ĐĂNG KÝ ===== */
+function register() {
+  if (!regUser.value || !regPass.value) {
+    shakeBox();
+    alert("Vui lòng nhập đầy đủ");
+    return;
+  }
+
+  localStorage.setItem("username", regUser.value);
+  localStorage.setItem("password", regPass.value);
+
+  alert("Đăng ký thành công!");
+  showLogin();
+}
+
+/* ===== ĐĂNG NHẬP ===== */
+function login() {
+  if (
+    loginUser.value === localStorage.getItem("username") &&
+    loginPass.value === localStorage.getItem("password")
+  ) {
+    showCode();
+  } else {
+    shakeBox();
+    alert("Sai tài khoản hoặc mật khẩu");
+  }
+}
+
+/* ===== NHẬP MÃ ===== */
+function checkCode() {
+  if (codeInput.value === SECRET_CODE) {
+    window.location.href = REDIRECT_URL;
+  } else {
+    shakeBox();
+    alert("Mã không đúng");
+  }
+}
+</script>
+
+</body>
+</html>
